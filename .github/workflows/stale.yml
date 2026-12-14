@@ -43,12 +43,6 @@ jobs:
                         return Number.isFinite(time) ? time : null;
                       }
 
-                      function activityTime(record, createdAt) {
-                        const recorded = parseTime(record && record.pushedAt);
-                        if (recorded !== null) return recorded;
-                        return parseTime(createdAt);
-                      }
-
                       function hasUnresolvedHistoricalActivity(record, createdAt) {
                         const created = parseTime(createdAt);
                         return (
@@ -144,6 +138,28 @@ jobs:
                         operations++;
                         core.info(description);
                         return true;
+                      }
+
+                      async function getHeadCommitTime(pr) {
+                        const sha = pr && pr.head && pr.head.sha;
+                        if (typeof sha !== "string" || sha.length === 0) return null;
+                        try {
+                          const response = await github.rest.repos.getCommit({
+                            owner,
+                            repo,
+                            ref: sha
+                          });
+                          const commit = response && response.data && response.data.commit;
+                          const date =
+                            (commit && commit.committer && commit.committer.date) ||
+                            (commit && commit.author && commit.author.date);
+                          return parseTime(date);
+                        } catch (err) {
+                          core.warning(
+                            `Could not fetch head commit for PR #${pr.number}: ${err.message}`
+                          );
+                          return null;
+                        }
                       }
 
                       async function loadState() {
@@ -284,14 +300,23 @@ jobs:
                           core.setFailed(`Could not load push state: ${err.message}`);
                           return "stop";
                         }
-                        const latestPush = activityTime(
-                          latestState[String(pr.number)],
-                          pr.created_at
-                        );
-                        const historicalActivityUnknown = hasUnresolvedHistoricalActivity(
-                          latestState[String(pr.number)],
-                          currentPR.created_at
-                        );
+                        const record = latestState[String(pr.number)];
+                        let latestPush = parseTime(record && record.pushedAt);
+                        let historicalActivityUnknown = false;
+                        if (latestPush === null) {
+                          const headCommitTime = await getHeadCommitTime(currentPR);
+                          if (headCommitTime !== null) {
+                            latestPush = headCommitTime;
+                          } else if (refreshedHasStaleLabel) {
+                            latestPush = parseTime(currentPR.created_at);
+                          } else {
+                            historicalActivityUnknown = hasUnresolvedHistoricalActivity(
+                              record,
+                              currentPR.created_at
+                            );
+                            latestPush = parseTime(currentPR.created_at);
+                          }
+                        }
                         if (historicalActivityUnknown) {
                           core.info(
                             `Skipping PR #${pr.number}; historical push activity is unresolved.`
@@ -351,19 +376,30 @@ jobs:
                           return;
                         }
 
+                        const hasStaleLabel = hasLabel(pr.labels, STALE_LABEL);
                         const record = state[String(pr.number)];
-                        const lastPush = activityTime(record, pr.created_at);
-                        const historicalActivityUnknown = hasUnresolvedHistoricalActivity(
-                          record,
-                          pr.created_at
-                        );
+                        let lastPush = parseTime(record && record.pushedAt);
+                        let historicalActivityUnknown = false;
+                        if (lastPush === null) {
+                          const headCommitTime = await getHeadCommitTime(pr);
+                          if (headCommitTime !== null) {
+                            lastPush = headCommitTime;
+                          } else if (hasStaleLabel) {
+                            lastPush = parseTime(pr.created_at);
+                          } else {
+                            historicalActivityUnknown = hasUnresolvedHistoricalActivity(
+                              record,
+                              pr.created_at
+                            );
+                            lastPush = parseTime(pr.created_at);
+                          }
+                        }
                         if (historicalActivityUnknown) {
                           core.info(
                             `Skipping PR #${pr.number}; historical push activity is unresolved.`
                           );
                           return;
                         }
-                        const hasStaleLabel = hasLabel(pr.labels, STALE_LABEL);
                         const staleSince = hasStaleLabel ? await getStaleLabelTime(pr.number) : null;
                         const warningSince = hasStaleLabel
                           ? await getStaleWarningComment(pr.number, staleSince)
