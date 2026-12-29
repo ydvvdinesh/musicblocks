@@ -1,0 +1,570 @@
+{
+  "context": {
+    "repository": "sugarlabs/musicblocks",
+    "prNumber": "42",
+    "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "asOf": "2026-12-29T10:00:00Z",
+    "maxAgeHours": 36
+  },
+  "expectedFields": [
+    "statusAtDecision",
+    "reason",
+    "eligibleForClosure",
+    "confirmedOutcome"
+  ],
+  "cases": [
+    {
+      "name": "pending",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "closure_eligible",
+        "GRACE_EXPIRED",
+        true,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "skipped",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "skipped",
+              "reason": "DRY_RUN"
+            }
+          }
+        }
+      },
+      "expected": [
+        "closure_eligible",
+        "GRACE_EXPIRED",
+        true,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "succeeded",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "succeeded",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "closure_eligible",
+        "GRACE_EXPIRED",
+        true,
+        "close_succeeded"
+      ]
+    },
+    {
+      "name": "failed",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "failed",
+              "reason": "COMMENT_API_ERROR"
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "COMMENT_API_ERROR",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "wrong fork",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "example/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "REPOSITORY_MISMATCH",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "partial scan",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": false,
+        "scanReason": "RATE_LIMITED",
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "RATE_LIMITED",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "unknown scan",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": null,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "INCOMPLETE_SCAN",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "missing PR",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {}
+      },
+      "expected": [
+        "unknown",
+        "MISSING_PR",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "old",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-20T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "OUTDATED_SNAPSHOT",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "bad date",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "bad",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "INVALID_TIMESTAMP",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "wrong version",
+      "snapshot": {
+        "schemaVersion": 2,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "UNSUPPORTED_VERSION",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "changed head",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "push_record",
+            "confidence": "verified",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "HEAD_MISMATCH",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "single PR lookup failure",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": null,
+            "activitySource": "unknown",
+            "confidence": "unknown",
+            "status": "unknown",
+            "reason": "ACTIVITY_API_ERROR",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": null,
+            "action": {
+              "type": "none",
+              "outcome": "skipped",
+              "reason": "ACTIVITY_API_ERROR"
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "ACTIVITY_API_ERROR",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "estimate cannot authorize closure",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "head_commit",
+            "confidence": "estimated",
+            "status": "closure_eligible",
+            "reason": "GRACE_EXPIRED",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": true,
+            "action": {
+              "type": "close",
+              "outcome": "pending",
+              "reason": null
+            }
+          }
+        }
+      },
+      "expected": [
+        "unknown",
+        "UNVERIFIED_ELIGIBILITY",
+        null,
+        "unconfirmed"
+      ]
+    },
+    {
+      "name": "estimated activity",
+      "snapshot": {
+        "schemaVersion": 1,
+        "repository": "sugarlabs/musicblocks",
+        "generatedAt": "2026-12-29T09:00:00Z",
+        "scanComplete": true,
+        "scanReason": null,
+        "policy": {
+          "staleDays": 60,
+          "graceDays": 3
+        },
+        "pullRequests": {
+          "42": {
+            "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "lastActivityAt": "2026-09-01T00:00:00Z",
+            "activitySource": "head_commit",
+            "confidence": "estimated",
+            "status": "stale",
+            "reason": "ESTIMATED_ACTIVITY",
+            "staleSince": "2026-12-24T00:00:00Z",
+            "warningAt": "2026-12-24T00:00:00Z",
+            "eligibleForClosure": false,
+            "action": {
+              "type": "none",
+              "outcome": "skipped",
+              "reason": "ESTIMATED_ACTIVITY"
+            }
+          }
+        }
+      },
+      "expected": [
+        "stale",
+        "ESTIMATED_ACTIVITY",
+        false,
+        "unconfirmed"
+      ]
+    }
+  ]
+}
